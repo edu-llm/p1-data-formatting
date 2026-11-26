@@ -1,0 +1,24 @@
+{
+ "arm": "fade_ordered",
+ "windows": 97664,
+ "steps": 1526,
+ "tokens": 200015872,
+ "loss_tokens": 128116644,
+ "docs_used": 971708,
+ "stage_windows": [
+  19533,
+  19533,
+  19533,
+  19533,
+  19532
+ ],
+ "levels": [
+  1.0,
+  0.75,
+  0.5,
+  0.25,
+  0.0
+ ],
+ "corpus_docs": 50000,
+ "passes": 19.43
+}

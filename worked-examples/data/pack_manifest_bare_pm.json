@@ -1,0 +1,11 @@
+{
+ "arm": "bare_pm",
+ "windows": 6336,
+ "steps": 99,
+ "tokens": 12976128,
+ "loss_tokens": 12898903,
+ "docs_used": 194300,
+ "passes": 19.43,
+ "corpus_docs": 10000,
+ "matched_to": "fade_ordered passes"
+}

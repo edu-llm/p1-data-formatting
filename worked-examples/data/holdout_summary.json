@@ -1,0 +1,35 @@
+{
+ "families": 1500,
+ "prompts": 5626,
+ "by_type": {
+  "GSM_AnsAug": 750,
+  "GSM_FOBAR": 690,
+  "GSM_Rephrased": 1411,
+  "GSM_SV": 411,
+  "MATH_AnsAug": 750,
+  "MATH_FOBAR": 236,
+  "MATH_Rephrased": 1322,
+  "MATH_SV": 56
+ },
+ "by_source": {
+  "gsm": 3262,
+  "math": 2364
+ },
+ "dropped": {
+  "fobar:answer_mismatch": 95,
+  "fobar:judge_flag": 170,
+  "fobar:no_row": 309,
+  "rephrase0:answer_mismatch": 31,
+  "rephrase0:duplicate_of_sibling": 160,
+  "rephrase0:judge_flag": 4,
+  "rephrase0:no_answer_line": 1,
+  "rephrase1:answer_mismatch": 31,
+  "rephrase1:duplicate_of_sibling": 31,
+  "rephrase1:judge_flag": 9,
+  "sv:answer_mismatch": 51,
+  "sv:judge_flag": 98,
+  "sv:no_row": 884
+ },
+ "pending_excluded": 0,
+ "sha256": "69feeaef22823396d5596cdc0d7d80ebeb41f593db2223b67ac705f917de9f51"
+}

@@ -1,0 +1,10 @@
+{
+ "arm": "bare",
+ "windows": 97664,
+ "steps": 1526,
+ "tokens": 200015872,
+ "loss_tokens": 198821225,
+ "docs_used": 2975368,
+ "passes": 297.54,
+ "corpus_docs": 10000
+}

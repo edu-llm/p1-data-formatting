@@ -1,0 +1,139 @@
+{
+  "schema_version": "p1-qa-metrics-summary-v1",
+  "headline": {
+    "supported_claim": "Diverse QA augmentation substantially improves held-out QA-shaped retrieval over trained synthetic facts and real educational claims compared with matched diverse prose.",
+    "unsupported_claims": [
+      "format-independent knowledge",
+      "unseen-claim generalization",
+      "unseen-source generalization",
+      "superiority over every structured educational rewrite",
+      "strict equal-token causal isolation"
+    ]
+  },
+  "stage1_synthetic": {
+    "primary_metric": "first_answer_field_accuracy",
+    "evaluation_questions": 12000,
+    "c2_diverse_prose": {
+      "correct": 0,
+      "total": 12000,
+      "accuracy": 0.0,
+      "exact_match_accuracy": 0.0,
+      "tokens_consumed": 1084577661,
+      "pretrain_final_loss": 0.34480780363082886,
+      "post_qa_first_answer_correct": 247,
+      "post_qa_first_answer_accuracy": 0.020583333333333332,
+      "post_qa_final_loss": 0.11414755632479985
+    },
+    "c3_diverse_qa": {
+      "correct": 7081,
+      "total": 12000,
+      "accuracy": 0.5900833333333333,
+      "exact_match_accuracy": 0.0,
+      "tokens_consumed": 967188232,
+      "pretrain_final_loss": 0.2138365420202414,
+      "post_qa_first_answer_correct": 251,
+      "post_qa_first_answer_accuracy": 0.020916666666666667,
+      "post_qa_final_loss": 0.1497608795762062
+    }
+  },
+  "stage2_openstax": {
+    "release": "openstax_stage2_v4_llm_augmented_k4_no_pack_300m",
+    "primary_metric": "first_answer_field_accuracy",
+    "heldout_questions": 11774,
+    "base_300m": {
+      "q0_normal_fact": {
+        "correct": 0,
+        "total": 11774,
+        "accuracy": 0.0,
+        "exact_match_accuracy": 0.0,
+        "tokens_consumed": 300002224,
+        "final_loss": 0.16516748070716858
+      },
+      "q1_diverse_prose": {
+        "correct": 137,
+        "total": 11774,
+        "accuracy": 0.011635807711907593,
+        "exact_match_accuracy": 0.011635807711907593,
+        "tokens_consumed": 330923069,
+        "final_loss": 0.3406253159046173
+      },
+      "q3_diverse_qa": {
+        "correct": 6116,
+        "total": 11774,
+        "accuracy": 0.519449634788517,
+        "exact_match_accuracy": 0.5185153728554442,
+        "tokens_consumed": 352465893,
+        "final_loss": 0.4242473244667053,
+        "exact_training_probe_correct": 20999,
+        "exact_training_probe_total": 23544,
+        "exact_training_probe_accuracy": 0.8919045191980972
+      }
+    },
+    "final_continuation": {
+      "q1_diverse_prose": {
+        "correct": 14,
+        "total": 11774,
+        "accuracy": 0.0011890606420927466,
+        "exact_match_accuracy": 0.0011890606420927466,
+        "base_tokens": 330923069,
+        "continuation_tokens": 190959058,
+        "total_observed_tokens": 521882127,
+        "final_loss": 0.21241821348667145
+      },
+      "q3_diverse_qa": {
+        "correct": 7681,
+        "total": 11774,
+        "accuracy": 0.6523696279938849,
+        "exact_match_correct": 7664,
+        "exact_match_accuracy": 0.6509257686427722,
+        "base_tokens": 352465893,
+        "continuation_tokens": 203389251,
+        "total_observed_tokens": 555855144,
+        "final_loss": 0.32136377692222595,
+        "exact_training_probe_correct": 23193,
+        "exact_training_probe_total": 23544,
+        "exact_training_probe_accuracy": 0.9850917431192661
+      },
+      "q3_minus_q1_accuracy_points": 0.6511805673517921
+    },
+    "format_eval": {
+      "qa_current": {
+        "q1_correct": 14,
+        "q1_accuracy": 0.0011890606420927466,
+        "q3_correct": 7681,
+        "q3_accuracy": 0.6523696279938849
+      },
+      "short_answer": {
+        "q1_correct": 10,
+        "q1_accuracy": 0.0008493290300662477,
+        "q3_correct": 0,
+        "q3_accuracy": 0.0
+      },
+      "chat": {
+        "q1_correct": 14,
+        "q1_accuracy": 0.0011890606420927466,
+        "q3_correct": 355,
+        "q3_accuracy": 0.030151180567351794
+      },
+      "answer_is": {
+        "q1_correct": 21,
+        "q1_accuracy": 0.0017835909631391202,
+        "q3_correct": 0,
+        "q3_accuracy": 0.0
+      },
+      "question_only": {
+        "q1_correct": 7,
+        "q1_accuracy": 0.0005945303210463733,
+        "q3_correct": 6314,
+        "q3_accuracy": 0.5362663495838288
+      },
+      "prose_prefix": {
+        "q1_correct": 224,
+        "q1_accuracy": 0.019024970273483946,
+        "q3_correct": 142,
+        "q3_accuracy": 0.012060472226940717
+      }
+    }
+  }
+}
+

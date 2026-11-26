@@ -1,0 +1,52 @@
+{
+  "dataset_name": "openstax_stage2_v4_llm_augmented_k4_no_pack_300m",
+  "schema_version": "p1-qa-dataset-manifest-summary-v1",
+  "source_passages": 1962,
+  "claims": 5886,
+  "training_documents_total": 70632,
+  "documents_per_arm": 23544,
+  "heldout_eval_questions": 11774,
+  "exact_q3_training_probe_questions": 23544,
+  "variants_per_claim": 4,
+  "sequence_length": 512,
+  "packing": false,
+  "conditions": {
+    "q0_normal_fact": {
+      "documents": 23544,
+      "one_pass_target_tokens": 530692
+    },
+    "q1_diverse_prose": {
+      "documents": 23544,
+      "one_pass_target_tokens": 585401
+    },
+    "q3_diverse_qa": {
+      "documents": 23544,
+      "one_pass_target_tokens": 623510
+    }
+  },
+  "generation": {
+    "provider": "TrueFoundry",
+    "model": "openai-group/gpt-5.4-mini",
+    "accepted_count": 5886,
+    "rejected_count": 67,
+    "workers": 20,
+    "elapsed_seconds": 402.8750479221344
+  },
+  "hashes": {
+    "source_ledger_sha256": "bcfc3da330f58c1812fe04414b22da2aa3bb6a04a4650ca65c6a9f6423448780",
+    "rendered_corpus_sha256": "e6efd59bd9785ef86b19e29e91b0a52d504ec45818342aa9d6dc590b283389cb",
+    "evaluation_manifest_sha256": "7ecb9e94ef6067c7c0a0241112b443879bc8bc69ae84b99137d1034bae1272c1"
+  },
+  "repository_artifacts": {
+    "dataset_dir": "openstax_stage2_v4_llm_augmented_k4_no_pack_300m",
+    "rewrite_audit_dir": "openstax_stage2_v4_llm_augmented_k4_gpt54mini_rewrites",
+    "checksum_manifest": "../SHA256SUMS",
+    "raw_provider_responses_included": false
+  },
+  "tokenizer": {
+    "identifier": "allenai/OLMo-Ladder-760M-0.5xC@c8f6875e640a985de0709e8be1f38eef0cb4bc48",
+    "backend": "transformers_auto_tokenizer",
+    "transformers_version": "4.48.3",
+    "tokenizers_version": "0.21.4"
+  }
+}

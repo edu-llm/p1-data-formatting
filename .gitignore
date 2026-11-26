@@ -1,0 +1,27 @@
+# Local runtime state
+.cache/
+__pycache__/
+*.py[cod]
+.DS_Store
+
+# Credentials and local configuration
+.env
+.env.*
+!.env.example
+wandb/
+*.netrc
+
+# Data, checkpoints and run outputs (released on the Hugging Face Hub, not here)
+*.pt
+*.safetensors
+*.npy
+*.npz
+*.jsonl
+*.jsonl.gz
+*.out
+*.err
+qa/retrain/runs/
+qa/retrain/evals/
+worked-examples/work/
+worked-examples/items/
+worked-examples/out/

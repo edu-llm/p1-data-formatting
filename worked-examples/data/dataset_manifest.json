@@ -1,0 +1,91 @@
+{
+  "schema_version": "p1_scaffolding_dataset_manifest_v2",
+  "note": "Integrity anchors only. The data files are not stored in this repository.",
+  "files": [
+    {
+      "relative_path": "eval/holdout_bare.jsonl",
+      "sha256": "69feeaef22823396d5596cdc0d7d80ebeb41f593db2223b67ac705f917de9f51",
+      "size_bytes": 5210735
+    },
+    {
+      "relative_path": "train_rows.jsonl",
+      "sha256": "3fdd5666a549fcb14a4d244b25b0838810c7c4ad6cb9cb36d84a1815daa0a964",
+      "size_bytes": 10923083
+    },
+    {
+      "relative_path": "evalsets/near_transfer.jsonl",
+      "sha256": "9cadce210f563e8666a12278d53412675d67ec3076d2a6f0baa5099f4ace9ea8",
+      "size_bytes": 1028299
+    },
+    {
+      "relative_path": "evalsets/gsm8k_test.jsonl",
+      "sha256": "e3f1ea8800634c24ea967ce6862b6a546557781d01d697b4638aee35103de5da",
+      "size_bytes": 836646
+    },
+    {
+      "relative_path": "evalsets/dev_buffer.jsonl",
+      "sha256": "000ac2c177e8ebf8b567f22cb1cbd79008661d41b5ab71a0d349624cfd9f78eb",
+      "size_bytes": 63790
+    },
+    {
+      "relative_path": "tokenized/bare/shard-00000.npy",
+      "sha256": "98c5c4020f1cd4baa48443eb9ae5a9dd8ec380b7b6ee4e09f92c0fe5cabe9bf0",
+      "size_bytes": 800063488
+    },
+    {
+      "relative_path": "tokenized/bare/label_mask-00000.npy",
+      "sha256": "959b857b87db255809df4c3575b78360d659fcb3f3e3b9178285e57d1b65d2a3",
+      "size_bytes": 200015872
+    },
+    {
+      "relative_path": "tokenized/complete/shard-00000.npy",
+      "sha256": "2080569b68e67b23c05ad05fbc4a5dad1b1f8dfbe61092de558cad3b16bd2b58",
+      "size_bytes": 800063488
+    },
+    {
+      "relative_path": "tokenized/complete/label_mask-00000.npy",
+      "sha256": "e28007e2fccc4f4c7c5f1fe2b838cb0b3e81fea838f3a4d437c5c24b7e2037df",
+      "size_bytes": 200015872
+    },
+    {
+      "relative_path": "tokenized/fade_ordered/shard-00000.npy",
+      "sha256": "fcc50f9531285faf221318bd6eb3a81639b8274a11660ed6285383eb08adfbae",
+      "size_bytes": 800063488
+    },
+    {
+      "relative_path": "tokenized/fade_ordered/label_mask-00000.npy",
+      "sha256": "61e7c341ab503767e9e85ab4f0b9e7f56dcff49ae2fca614026e8f62fb3aa2fb",
+      "size_bytes": 200015872
+    },
+    {
+      "relative_path": "tokenized/fade_shuffled/shard-00000.npy",
+      "sha256": "5f878dac1553780548b63074bf9b0752cde13006b1f2484077da3e7bc3076508",
+      "size_bytes": 800063488
+    },
+    {
+      "relative_path": "tokenized/fade_shuffled/label_mask-00000.npy",
+      "sha256": "8d675a12dde9b3e9f37973305a88821fa8bf90c5837e4cc886ab20360aab9afb",
+      "size_bytes": 200015872
+    },
+    {
+      "relative_path": "tokenized/bare_pm/shard-00000.npy",
+      "sha256": "0acbb4cd4133ff3a3d0c2c6e315a495f1e5cdd914707ccff0460bb427f30a910",
+      "size_bytes": 51904512
+    },
+    {
+      "relative_path": "tokenized/bare_pm/label_mask-00000.npy",
+      "sha256": "5cd5d050d2cddd8be00e93e0699358a2251c0bd01d30d7be60b71b7df0e97b65",
+      "size_bytes": 12976128
+    },
+    {
+      "relative_path": "tokenized/complete_pm/shard-00000.npy",
+      "sha256": "e6c0f91c558b87ba5dc4a9bb7b4bf1165c0173945563524301222a5815e74ad1",
+      "size_bytes": 159907840
+    },
+    {
+      "relative_path": "tokenized/complete_pm/label_mask-00000.npy",
+      "sha256": "c452f51481e3035a584ec86da1241c02319d27f2dbdba0337dbdbb0e17e7c609",
+      "size_bytes": 39976960
+    }
+  ]
+}

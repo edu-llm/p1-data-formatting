@@ -1,0 +1,15 @@
+Data license
+
+This directory and the QA-formatting data and model repositories on the Hugging Face Hub (nzhao721/qa-formatting-data and nzhao721/qa-formatting-models) contain material derived from OpenStax textbooks (OpenStax, Rice University, https://openstax.org), obtained through https://huggingface.co/datasets/HuggingFaceTB/openstax_paragraphs.
+
+1. Principles of Accounting, Volume 1: Financial Accounting (36 passages); Principles of Accounting, Volume 2: Managerial Accounting (34 passages); Calculus Volume 1 (33 passages); Calculus Volume 2 (32 passages); Calculus Volume 3 (33 passages); and Organic Chemistry (35 passages) are licensed by OpenStax under CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/). These 203 passages, and all claims, rewrites, questions, and other material derived from them, are distributed under CC BY-NC-SA 4.0: attribution is required, use must be non-commercial, and adaptations must be shared under the same license.
+
+2. All other passages (54 titles, 1,759 passages), and material derived from them, are distributed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).
+
+This file overrides the per-row "CC BY 4.0" statement in the source ledger (passages.jsonl), which is incorrect for the 203 passages in item 1. The ledger is left unchanged so that its published SHA-256 remains valid. Rows can be identified by the ledger's book_title field.
+
+Attribution: Content from OpenStax, Rice University, used under CC BY 4.0 or CC BY-NC-SA 4.0 as stated above. Changes were made: passages were split into claims, and claims were rewritten by a language model.
+
+The model checkpoints trained on the material above are released for non-commercial research use.
+
+The code in this directory is covered by the Apache License 2.0 in the repository's top-level LICENSE file.

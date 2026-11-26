@@ -1,0 +1,11 @@
+{
+ "arm": "complete_pm",
+ "windows": 19520,
+ "steps": 305,
+ "tokens": 39976960,
+ "loss_tokens": 39358917,
+ "docs_used": 194300,
+ "passes": 19.43,
+ "corpus_docs": 10000,
+ "matched_to": "fade_ordered passes"
+}

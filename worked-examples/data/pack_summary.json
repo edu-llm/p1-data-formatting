@@ -1,0 +1,65 @@
+{
+ "seed": 0,
+ "budget_tokens": 200000000.0,
+ "steps": 1526,
+ "windows": 97664,
+ "instances": 10000,
+ "arms": {
+  "fade_ordered": {
+   "arm": "fade_ordered",
+   "windows": 97664,
+   "steps": 1526,
+   "tokens": 200015872,
+   "loss_tokens": 128116644,
+   "docs_used": 971708,
+   "stage_windows": [
+    19533,
+    19533,
+    19533,
+    19533,
+    19532
+   ],
+   "levels": [
+    1.0,
+    0.75,
+    0.5,
+    0.25,
+    0.0
+   ],
+   "corpus_docs": 50000,
+   "passes": 19.43
+  },
+  "fade_shuffled": {
+   "arm": "fade_shuffled",
+   "windows": 97664,
+   "steps": 1526,
+   "tokens": 200015872,
+   "loss_tokens": 128119401,
+   "docs_used": 971726,
+   "corpus_docs": 50000,
+   "passes": 19.43
+  },
+  "bare_pm": {
+   "arm": "bare_pm",
+   "windows": 6336,
+   "steps": 99,
+   "tokens": 12976128,
+   "loss_tokens": 12898903,
+   "docs_used": 194300,
+   "passes": 19.43,
+   "corpus_docs": 10000,
+   "matched_to": "fade_ordered passes"
+  },
+  "complete_pm": {
+   "arm": "complete_pm",
+   "windows": 19520,
+   "steps": 305,
+   "tokens": 39976960,
+   "loss_tokens": 39358917,
+   "docs_used": 194300,
+   "passes": 19.43,
+   "corpus_docs": 10000,
+   "matched_to": "fade_ordered passes"
+  }
+ }
+}

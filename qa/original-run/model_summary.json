@@ -1,0 +1,54 @@
+{
+  "schema_version": "p1-qa-model-summary-v1",
+  "architecture": {
+    "model_class": "GPT2LMHeadModel",
+    "parameter_count": 162462720,
+    "task": "causal_language_modeling"
+  },
+  "runtime": {
+    "torch_version": "2.6.0+cu124",
+    "transformers_version": "4.48.3",
+    "stage2_precision": "bf16 autocast",
+    "stage2_sequence_length": 512
+  },
+  "stage1": {
+    "c2_diverse_prose": {
+      "run_id": "stage1_scratch_verify_16x_balanced_c2_20260724",
+      "wandb_project": "p1hypothesis-stage1-scratch",
+      "wandb_group": "stage1-scratch-16x-balanced-orcd",
+      "wandb_run_id": "60e797f52bdd09bf",
+      "gpu": "NVIDIA H100 80GB HBM3",
+      "tokens_consumed": 1084577661,
+      "final_loss": 0.34480780363082886
+    },
+    "c3_diverse_qa": {
+      "run_id": "stage1_scratch_verify_16x_balanced_c3_20260724",
+      "wandb_project": "p1hypothesis-stage1-scratch",
+      "wandb_group": "stage1-scratch-16x-balanced-orcd",
+      "wandb_run_id": "1344aa80355efb0c",
+      "gpu": "NVIDIA H100 80GB HBM3",
+      "tokens_consumed": 967188232,
+      "final_loss": 0.2138365420202414
+    }
+  },
+  "stage2_final_continuation": {
+    "q1_diverse_prose": {
+      "wandb_project": "p1qa",
+      "wandb_group": "stage2-openstax-v4-final-q1q3-continue-200m-orcd-r1",
+      "wandb_run_id": "9dec5bb6e32fa6ef",
+      "total_observed_tokens": 521882127,
+      "final_loss": 0.21241821348667145,
+      "included_checkpoint_dir": "q1_diverse_prose_final",
+      "model_safetensors_sha256": "84a78f8379f6d912f01e1206856df00a9c8e7a0a7d8d907120398b34b247261b"
+    },
+    "q3_diverse_qa": {
+      "wandb_project": "p1qa",
+      "wandb_group": "stage2-openstax-v4-final-q1q3-continue-200m-orcd-r1",
+      "wandb_run_id": "045ca59f34b90fda",
+      "total_observed_tokens": 555855144,
+      "final_loss": 0.32136377692222595,
+      "included_checkpoint_dir": "q3_diverse_qa_final",
+      "model_safetensors_sha256": "8fad206f3fbe2e460cfd3ee7c143f3b1d4f54d99c293128475079140f500e2d7"
+    }
+  }
+}

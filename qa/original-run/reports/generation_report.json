@@ -1,0 +1,19 @@
+{
+  "accepted_count": 5886,
+  "accepted_path": "data/stage2_educational/llm_rewrites/openstax_stage2_v4_llm_augmented_k4_gpt54mini_full_20260725/accepted_rewrites.jsonl",
+  "decision_boundary": "Generation prompts exclude held-out questions. Build-time validation checks exact held-out wording leakage, answer preservation, and Stage 2 release contract.",
+  "elapsed_seconds": 402.8750479221344,
+  "endpoint": "https://tfy.promptlens.trilogy.com/v1/chat/completions",
+  "max_claims": null,
+  "model": "openai-group/gpt-5.4-mini",
+  "output_dir": "data/stage2_educational/llm_rewrites/openstax_stage2_v4_llm_augmented_k4_gpt54mini_full_20260725",
+  "pending_started": 3886,
+  "raw_path": "data/stage2_educational/llm_rewrites/openstax_stage2_v4_llm_augmented_k4_gpt54mini_full_20260725/raw_responses.jsonl",
+  "rejected_count": 67,
+  "rejected_path": "data/stage2_educational/llm_rewrites/openstax_stage2_v4_llm_augmented_k4_gpt54mini_full_20260725/rejected_rewrites.jsonl",
+  "schema_version": "stage2-v4-llm-rewrite-generation-report-v1",
+  "selected_claim_count": 5886,
+  "source_ledger": "data/stage2_educational/artifacts/openstax_stage2_v1/source_ledger.jsonl",
+  "variants_per_claim": 4,
+  "workers": 20
+}

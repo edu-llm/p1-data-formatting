@@ -1,0 +1,40 @@
+{
+  "decision_boundary": "This validation checks Stage 2 source grounding, coverage, condition structure, and held-out wording leakage. Token-budget matching and GPU training remain separate gates.",
+  "evaluation_manifest": {
+    "evaluation_count": 11774,
+    "path": "data/stage2_educational/artifacts/openstax_stage2_v4_llm_augmented_k4_no_pack_300m/evaluation_manifest.jsonl",
+    "questions_per_source_claim_max": 3,
+    "questions_per_source_claim_min": 2,
+    "sha256": "7ecb9e94ef6067c7c0a0241112b443879bc8bc69ae84b99137d1034bae1272c1"
+  },
+  "rendered_corpus": {
+    "condition_counts": {
+      "q0_normal_fact": 23544,
+      "q1_diverse_prose": 23544,
+      "q3_diverse_qa": 23544,
+      "q4_source_grounded_tutorial": 0
+    },
+    "document_count": 70632,
+    "path": "data/stage2_educational/artifacts/openstax_stage2_v4_llm_augmented_k4_no_pack_300m/rendered_corpus.jsonl",
+    "sha256": "e6efd59bd9785ef86b19e29e91b0a52d504ec45818342aa9d6dc590b283389cb"
+  },
+  "schema_version": "stage2-educational-release-validation-v1",
+  "source_ledger": {
+    "claim_count": 5886,
+    "learner_levels": [
+      "college_intro"
+    ],
+    "path": "data/stage2_educational/artifacts/openstax_stage2_v4_llm_augmented_k4_no_pack_300m/source_ledger.jsonl",
+    "sha256": "bcfc3da330f58c1812fe04414b22da2aa3bb6a04a4650ca65c6a9f6423448780",
+    "source_count": 1962,
+    "subjects": [
+      "business",
+      "general_education",
+      "humanities",
+      "life_science",
+      "mathematics",
+      "physical_science",
+      "social_science"
+    ]
+  }
+}

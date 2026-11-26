@@ -1,0 +1,33 @@
+{
+ "seed": 0,
+ "families": {
+  "holdout/gsm": 750,
+  "holdout/math": 750,
+  "train/gsm": 5000,
+  "buffer/gsm": 1723
+ },
+ "train_patterns": {
+  "AR": 1666,
+  "AS": 834,
+  "RF": 834,
+  "AF": 833,
+  "RS": 833
+ },
+ "buffer_patterns": {
+  "AR": 575,
+  "RS": 287,
+  "AF": 287,
+  "AS": 287,
+  "RF": 287
+ },
+ "dry": {
+  "holdout/gsm/H": 10,
+  "holdout/math/H": 10,
+  "train/gsm/AR": 50,
+  "train/gsm/AS": 25,
+  "train/gsm/RF": 25,
+  "train/gsm/AF": 25,
+  "train/gsm/RS": 25
+ },
+ "metamath_commit": "fe667b14f9a4c51bde9809adafb82b6b5d255800"
+}

@@ -1,0 +1,13 @@
+{
+ "slots": 5000,
+ "slots_not_ready": 0,
+ "families": 5000,
+ "instances": 10000,
+ "by_type": {
+  "GSM_Rephrased": 3333,
+  "GSM_FOBAR": 1667,
+  "GSM_SV": 1667,
+  "GSM_AnsAug": 3333
+ },
+ "steps_per_solution_median": 5.0
+}

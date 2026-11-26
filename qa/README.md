@@ -1,0 +1,92 @@
+# QA formatting
+
+Code and records for the QA-formatting experiment: does a language model answer questions about trained facts more
+reliably when the facts are trained as question-answer pairs rather than as prose?
+
+The claims come from 1,962 OpenStax passages (5,886 claims, four renderings each). Each arm trains a 162,462,720-parameter
+GPT-2-style model from scratch on one rendering of every claim:
+
+| Arm | Condition id | Rendering |
+| --- | --- | --- |
+| Normal fact | `q0_normal_fact` | the claim stated once, plainly |
+| Diverse prose | `q1_diverse_prose` | LLM-written prose rewrites |
+| Diverse QA | `q3_diverse_qa` | LLM-written question-answer pairs |
+
+Each arm has a base run and a continuation from the base's final checkpoint. Models are scored on 11,774 held-out
+questions about the trained claims (new wording, same claims) and on the 23,544 training QA questions.
+
+## Data and checkpoints
+
+| What | Where |
+| --- | --- |
+| Passages, training documents, held-out and training-probe questions, rewrites, build reports | [nzhao721/qa-formatting-data](https://huggingface.co/datasets/nzhao721/qa-formatting-data) |
+| Final continuation checkpoints of the prose and QA arms (original run) | [nzhao721/qa-formatting-models](https://huggingface.co/nzhao721/qa-formatting-models) |
+
+`original-run/README.md` maps the released files to the names used in the original run's records and gives their
+SHA-256.
+
+## Layout
+
+| Path | Contents |
+| --- | --- |
+| `retrain/train_qa.py` | Trains one phase of one arm from the released training documents |
+| `retrain/train_qa.sbatch` | The Slurm job that ran it (one GPU, 4 CPUs, 16 GB) |
+| `retrain/eval_qa.py` | Format evaluation (six prompt templates), containment split, log-probability readout |
+| `original-run/` | Model card, dataset card, metrics summary and build reports of the original run |
+| `LICENSE` | License of the OpenStax-derived data and of the checkpoints trained on it |
+
+## Runs
+
+**Original run (July 2026).** Trained with code that was not released. Its settings are in the W&B project `eduLLM/p1qa`
+(groups `stage2-openstax-v4-llm-k4-nopack-300m-orcd-r1` for the base runs and
+`stage2-openstax-v4-final-q1q3-continue-200m-orcd-r1` for the continuations), and its results are in
+`original-run/metrics_summary.json`.
+
+**Retrain (November 2026).** All three arms, base and continuation, trained again from the released training documents
+with `retrain/train_qa.py`, which reimplements the original training loop from the logged settings (the script's
+docstring lists them). One seed per arm.
+
+| Arm | Base (103,978 steps) | Continuation (60,000 steps) |
+| --- | --- | --- |
+| Normal fact | trained, evaluated | trained, evaluated |
+| Diverse prose | trained, evaluated | queued |
+| Diverse QA | queued | queued |
+
+Evaluation outputs are added here as each arm finishes.
+
+## Reproducing
+
+Download the data and a tokenizer:
+
+```
+hf download nzhao721/qa-formatting-data --repo-type dataset --local-dir qa-data
+hf download nzhao721/qa-formatting-models --include "openstax_qa/*token*" --local-dir qa-models
+```
+
+Training (one GPU; `RUN` holds `scripts/train_qa.py`, `data/training_documents.jsonl` and `tokenizer/`, the tokenizer
+files from `openstax_qa/`):
+
+```
+sbatch --partition=gpu --gres=gpu:1 --time=08:00:00 --job-name=prosebase --export=ALL,COND=q1_diverse_prose,PHASE=base retrain/train_qa.sbatch
+sbatch --partition=gpu --gres=gpu:1 --time=05:00:00 --job-name=prosecont --dependency=afterok:<base job id> --export=ALL,COND=q1_diverse_prose,PHASE=continue retrain/train_qa.sbatch
+```
+
+A base run took 5 to 6 hours and a continuation about 3.5 hours on one GPU. `PREFLIGHT=1` runs a 12-step CPU check
+of the same phase first. The QA arm also saves checkpoints at the prose arm's token totals (`--save-at-tokens`, see
+the script's docstring).
+
+Evaluation (CPU or GPU):
+
+```
+py retrain/eval_qa.py --ckpt runs/q3_diverse_qa/continue/ckpt-step60000 --data qa-data/data --tokenizer-dir qa-models/openstax_qa --out evals
+py retrain/eval_qa.py --summarize evals
+```
+
+The training runs used Python 3.12.3, torch 2.13.0, transformers 5.14.1 and tokenizers 0.22.2. The evaluations used
+Python 3.14.0, torch 2.13.0 (CPU), transformers 4.57.6 and tokenizers 0.22.2.
+
+## License
+
+The code is covered by the Apache License 2.0 in the repository's top-level `LICENSE`. The data and the checkpoints
+trained on it are covered by `LICENSE` in this directory: CC BY 4.0, except material from six titles under
+CC BY-NC-SA 4.0.
