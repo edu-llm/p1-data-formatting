@@ -32,6 +32,7 @@ SHA-256.
 | `retrain/train_qa.py` | Trains one phase of one arm from the released training documents |
 | `retrain/train_qa.sbatch` | The Slurm job that ran it (one GPU, 4 CPUs, 16 GB) |
 | `retrain/eval_qa.py` | Format evaluation (six prompt templates), containment split, log-probability readout |
+| `retrain/results/` | Retrain evaluation results: one `summary.json` per evaluated checkpoint (rates, item counts, prompt strings) and `summaries.csv`, which collects them |
 | `original-run/` | Model card, dataset card, metrics summary and build reports of the original run |
 | `LICENSE` | License of the OpenStax-derived data and of the checkpoints trained on it |
 
@@ -49,8 +50,19 @@ docstring lists them). One seed per arm.
 | Arm | Base (103,978 steps) | Continuation (60,000 steps) |
 | --- | --- | --- |
 | Normal fact | trained, evaluated | trained, evaluated |
-| Diverse prose | trained, evaluated | queued |
-| Diverse QA | queued | queued |
+| Diverse prose | trained, evaluated | trained, evaluated |
+| Diverse QA | trained, evaluated | queued |
+
+Held-out first-answer accuracy (11,774 questions; the first `Answer:` field of one greedy continuation must match an
+accepted answer), from `retrain/results/`:
+
+| Arm | Checkpoint | Standard QA | Question only | Chat | Prose prefix | Short answer | "Answer is" |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Normal fact | base | 0.00% | 0.00% | 0.00% | 0.00% | 0.00% | 0.00% |
+| Normal fact | continuation | 0.00% | 0.00% | 0.00% | 0.00% | 0.00% | 0.00% |
+| Diverse prose | base | 0.00% | 0.00% | 0.00% | 0.00% | 0.00% | 0.00% |
+| Diverse prose | continuation | 0.00% | 0.00% | 0.00% | 0.00% | 0.00% | 0.00% |
+| Diverse QA | base | 53.66% | 36.10% | 0.03% | 0.01% | 0.00% | 9.50% |
 
 Evaluation outputs are added here as each arm finishes.
 
