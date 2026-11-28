@@ -34,6 +34,7 @@ SHA-256.
 | `retrain/eval_qa.py` | Format evaluation (six prompt templates), containment split, log-probability readout |
 | `retrain/results/` | Retrain evaluation results: one `summary.json` per evaluated checkpoint (rates, item counts, prompt strings) and `summaries.csv`, which collects them |
 | `original-run/` | Model card, dataset card, metrics summary and build reports of the original run |
+| `five-seed-replication/` | Results of the five-seed replication: write-up, metrics, figures, checkpoint hashes, checksums and a verifier for its archived predictions |
 | `LICENSE` | License of the OpenStax-derived data and of the checkpoints trained on it |
 
 ## Runs
@@ -65,6 +66,16 @@ accepted answer), from `retrain/results/`:
 | Diverse QA | base | 53.66% | 36.10% | 0.03% | 0.01% | 0.00% | 9.50% |
 
 Evaluation outputs are added here as each arm finishes.
+
+**Five-seed replication (August 2026).** A second version of the experiment with a different training implementation:
+five paired seeds each of diverse prose, diverse QA and a source-grounded tutorial arm, each trained in a single run to
+a 600M-token cap on a re-filtered release (5,608 claims from 1,959 passages, 11,218 held-out questions), plus three
+single-seed mixture runs. It has no normal-fact arm or continuation. Diverse QA averaged 57.51% and diverse prose 0.79%
+(first nonempty line, exact match). `five-seed-replication/` holds its results, copied unchanged from
+[edu-llm/p1-qa-results at commit 363209d](https://github.com/edu-llm/p1-qa-results/tree/363209d0c09a9dd1ab17322f0b15f4fbdfb8789c/results/v5),
+so `SHA256SUMS` still verifies; paths in its `REPRODUCE.md` that start with `results/v5/` refer to
+`qa/five-seed-replication/` here. Its training code, prompt templates, per-question records and checkpoints are not in
+this repository; `five-seed-replication/ARTIFACTS.md` lists them.
 
 ## Reproducing
 

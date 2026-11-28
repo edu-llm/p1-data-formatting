@@ -23,8 +23,8 @@ Data, model samples and checkpoints are on the Hugging Face Hub, in the collecti
 ## Earlier release repositories
 
 This repository supersedes [edu-llm/p1-qa-results](https://github.com/edu-llm/p1-qa-results) and
-[edu-llm/p1-scaffolding-results](https://github.com/edu-llm/p1-scaffolding-results). `qa/original-run/` keeps the
-records of the original QA run from the first.
+[edu-llm/p1-scaffolding-results](https://github.com/edu-llm/p1-scaffolding-results). `qa/original-run/` and
+`qa/five-seed-replication/` keep the records of the original QA run and of the five-seed replication from the first.
 
 ## License
 
