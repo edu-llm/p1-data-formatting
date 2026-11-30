@@ -52,7 +52,7 @@ docstring lists them). One seed per arm.
 | --- | --- | --- |
 | Normal fact | trained, evaluated | trained, evaluated |
 | Diverse prose | trained, evaluated | trained, evaluated |
-| Diverse QA | trained, evaluated | queued |
+| Diverse QA | trained, evaluated | trained, evaluated |
 
 Held-out first-answer accuracy (11,774 questions; the first `Answer:` field of one greedy continuation must match an
 accepted answer), from `retrain/results/`:
@@ -64,8 +64,7 @@ accepted answer), from `retrain/results/`:
 | Diverse prose | base | 0.00% | 0.00% | 0.00% | 0.00% | 0.00% | 0.00% |
 | Diverse prose | continuation | 0.00% | 0.00% | 0.00% | 0.00% | 0.00% | 0.00% |
 | Diverse QA | base | 53.66% | 36.10% | 0.03% | 0.01% | 0.00% | 9.50% |
-
-Evaluation outputs are added here as each arm finishes.
+| Diverse QA | continuation | 63.66% | 39.55% | 0.20% | 0.13% | 0.04% | 10.72% |
 
 **Five-seed replication (August 2026).** A second version of the experiment with a different training implementation:
 five paired seeds each of diverse prose, diverse QA and a source-grounded tutorial arm, each trained in a single run to
