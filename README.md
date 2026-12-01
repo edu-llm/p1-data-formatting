@@ -1,7 +1,7 @@
 # Same Content, Different Format
 
 Code, licenses and result summaries for the two experiments in *Same Content, Different Format: QA Augmentation and
-Faded Worked Examples Under a Fixed Training Budget*.
+Faded Worked Examples*.
 
 | Directory | Experiment |
 | --- | --- |
