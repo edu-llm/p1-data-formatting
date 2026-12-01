@@ -20,7 +20,7 @@ questions about the trained claims (new wording, same claims) and on the 23,544 
 | What | Where |
 | --- | --- |
 | Passages, training documents, held-out and training-probe questions, rewrites, build reports | [nzhao721/qa-formatting-data](https://huggingface.co/datasets/nzhao721/qa-formatting-data) |
-| Final continuation checkpoints of the prose and QA arms (original run) | [nzhao721/qa-formatting-models](https://huggingface.co/nzhao721/qa-formatting-models) |
+| The six retrain checkpoints the paper reports (each arm's base and continuation) | [nzhao721/qa-formatting-models](https://huggingface.co/nzhao721/qa-formatting-models) |
 
 `original-run/README.md` maps the released files to the names used in the original run's records and gives their
 SHA-256.
@@ -82,11 +82,11 @@ Download the data and a tokenizer:
 
 ```
 hf download nzhao721/qa-formatting-data --repo-type dataset --local-dir qa-data
-hf download nzhao721/qa-formatting-models --include "openstax_qa/*token*" --local-dir qa-models
+hf download nzhao721/qa-formatting-models --include "q3_diverse_qa/base/*token*" --local-dir qa-models
 ```
 
 Training (one GPU; `RUN` holds `scripts/train_qa.py`, `data/training_documents.jsonl` and `tokenizer/`, the tokenizer
-files from `openstax_qa/`):
+files from `q3_diverse_qa/base/`):
 
 ```
 sbatch --partition=gpu --gres=gpu:1 --time=08:00:00 --job-name=prosebase --export=ALL,COND=q1_diverse_prose,PHASE=base retrain/train_qa.sbatch
@@ -100,7 +100,7 @@ the script's docstring).
 Evaluation (CPU or GPU):
 
 ```
-py retrain/eval_qa.py --ckpt runs/q3_diverse_qa/continue/ckpt-step60000 --data qa-data/data --tokenizer-dir qa-models/openstax_qa --out evals
+py retrain/eval_qa.py --ckpt runs/q3_diverse_qa/continue/ckpt-step60000 --data qa-data/data --tokenizer-dir qa-models/q3_diverse_qa/base --out evals
 py retrain/eval_qa.py --summarize evals
 ```
 

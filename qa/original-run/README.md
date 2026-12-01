@@ -12,8 +12,9 @@ Records of the original QA-formatting run (July 2026), copied from the earlier r
 | `dataset_manifest_summary.json` | Dataset hash anchors |
 | `reports/` | Build, validation and rewrite-generation reports |
 
-The cards refer to files under the earlier repository's `data/` and `models/` folders. Those files are now on the
-Hugging Face Hub under shorter names, byte for byte the same (SHA-256 checked):
+The cards refer to files under the earlier repository's `data/` and `models/` folders. The data files are now on the
+Hugging Face Hub under shorter names, byte for byte the same (SHA-256 checked). The run's checkpoints are not part of
+this release; their hashes are in `model_summary.json`.
 
 | Original file | Released as | SHA-256 |
 | --- | --- | --- |
@@ -23,7 +24,5 @@ Hugging Face Hub under shorter names, byte for byte the same (SHA-256 checked):
 | `exact_training_manifest.jsonl` | `qa-formatting-data/data/training_probe_questions.jsonl` | `3dfbb478d8b556cc68779572f3aee376c7d9d0262e0e9c3cd06c94fbdb813ebd` |
 | `accepted_rewrites.jsonl` | `qa-formatting-data/data/rewrites.jsonl` | `ec12a48d1d198b644a139c286c62b1af32941f81038a67b5c689096aabe32dea` |
 | `rejected_rewrites.jsonl` | `qa-formatting-data/reports/rejected_rewrites.jsonl` | `73aaf4e50502320825c4fcb3665dc10cc08482162466b7b728463746610336d6` |
-| `q1_diverse_prose_final/model.safetensors` | `qa-formatting-models/openstax_prose/model.safetensors` | `84a78f8379f6d912f01e1206856df00a9c8e7a0a7d8d907120398b34b247261b` |
-| `q3_diverse_qa_final/model.safetensors` | `qa-formatting-models/openstax_qa/model.safetensors` | `8fad206f3fbe2e460cfd3ee7c143f3b1d4f54d99c293128475079140f500e2d7` |
 
 The dataset card's per-row "CC BY 4.0" license is corrected by `../LICENSE`.
