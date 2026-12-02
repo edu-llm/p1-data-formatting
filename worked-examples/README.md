@@ -101,6 +101,8 @@ py gen/judge_per_prompt.py --holdout holdout.jsonl --run-name sonnet --out-dir j
 py gen/arm_summary.py --out-json summary.json --out-md summary.md bare=judged/bare_open_judge.jsonl complete=judged/complete_open_judge.jsonl
 py gen/analyze_arms.py --arm bare=judged/bare_open_judge.jsonl --arm complete=judged/complete_open_judge.jsonl --source gsm --out-json report.json --out-md report.md
 py gen/repermute.py --report report.json --arm bare=judged/bare_open_judge.jsonl --arm complete=judged/complete_open_judge.jsonl --source gsm --permutations 100000 --out-json report100k.json --out-md report100k.md
+py gen/plot_figure1.py --summary results/holdout/summary_judge_open.json --out figure1_pass8_passratio8.pdf
+py gen/plot_figure2.py --out figure2_formats.pdf
 ```
 
 The released samples and grades on the Hugging Face Hub let the scoring and analysis steps run without sampling.
