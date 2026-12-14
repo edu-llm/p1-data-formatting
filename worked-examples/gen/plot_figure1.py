@@ -1,7 +1,7 @@
 """Figure 1 of the paper: open-condition Pass@8 (a) and PassRatio@8 (b) by training arm, from arm_summary.py output.
 
-Bars are the Table 4 values on the full holdout. Error bars are the Table 4 intervals: Wilson for Pass@8 (problems
-treated as independent) and the family-cluster bootstrap for PassRatio@8.
+Bars are the Table 4 values on the full holdout. Error bars are the Table 4 intervals: the family-cluster bootstrap
+(families resampled with replacement, 5,000 draws) for both Pass@8 and PassRatio@8.
 
 usage: plot_figure1.py --summary data/analysis_v2/summary_judge_open.json --out figure1.png
 """
@@ -28,7 +28,7 @@ def main():
     s = json.loads(a.summary.read_text(encoding="utf-8"))
     plt.rcParams.update({"font.family": "serif", "font.size": 9})
     fig, axes = plt.subplots(1, 2, figsize=(6.8, 3.4))
-    panels = [("pass_at_8", "pass_at_8_wilson", "Pass@8 (%)", "(a) Pass@8"),
+    panels = [("pass_at_8", "pass_at_8_cluster", "Pass@8 (%)", "(a) Pass@8"),
               ("passratio_at_8", "passratio_at_8_cluster", "PassRatio@8 (%)", "(b) PassRatio@8")]
     for ax, (key, ci, ylab, title) in zip(axes, panels):
         x = range(len(ARMS))
