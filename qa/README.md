@@ -34,6 +34,7 @@ SHA-256.
 | `retrain/eval_qa.py` | Format evaluation (six prompt templates), containment split, log-probability readout |
 | `retrain/results/` | Retrain evaluation results: one `summary.json` per evaluated checkpoint (rates, item counts, prompt strings) and `summaries.csv`, which collects them |
 | `original-run/` | Model card, dataset card, metrics summary and build reports of the original run |
+| `synthetic-preflight/` | Configurations, summaries and logged histories of the two synthetic-data preflight runs (corpus, code and checkpoints lost) |
 | `five-seed-replication/` | Results of the five-seed replication: write-up, metrics, figures, checkpoint hashes, checksums and a verifier for its archived predictions |
 | `LICENSE` | License of the OpenStax-derived data and of the checkpoints trained on it |
 
@@ -65,6 +66,10 @@ accepted answer), from `retrain/results/`:
 | Diverse prose | continuation | 0.00% | 0.00% | 0.00% | 0.00% | 0.00% | 0.00% |
 | Diverse QA | base | 53.66% | 36.10% | 0.03% | 0.01% | 0.00% | 9.50% |
 | Diverse QA | continuation | 63.66% | 39.55% | 0.20% | 0.13% | 0.04% | 10.72% |
+
+**Synthetic preflight (July 2026).** Diverse prose and diverse QA models trained from scratch on facts about
+fictional people, then instruction fine-tuned on QA pairs. Only the W&B records survive; `synthetic-preflight/` holds
+them with the recipe and results.
 
 **Five-seed replication (August 2026).** A second version of the experiment with a different training implementation:
 five paired seeds each of diverse prose, diverse QA and a source-grounded tutorial arm, each trained in a single run to
