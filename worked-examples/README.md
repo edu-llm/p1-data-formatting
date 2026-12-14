@@ -39,19 +39,19 @@ answers only, as complete worked solutions, or as solutions whose steps fade out
 
 ## Results
 
-Holdout, judge grades (`results/holdout/summary_judge_open.md` and `summary_judge_direct.md`). Pass@8 intervals are
-95% Wilson intervals; PassRatio@8 intervals are 95% family-cluster bootstrap intervals (5,000 draws). Each arm was
-trained once, so the intervals reflect only the sampling of evaluation items.
+Holdout, judge grades (`results/holdout/summary_judge_open.md` and `summary_judge_direct.md`). Pass@8 and PassRatio@8
+intervals are 95% family-cluster bootstrap intervals (5,000 draws). Each arm was trained once, so the intervals reflect
+only the sampling of evaluation items.
 
 | Arm | Open Pass@8 | Open PassRatio@8 | Direct Pass@8 | Direct PassRatio@8 |
 | --- | --- | --- | --- | --- |
-| base | 4.69% [4.17, 5.28] | 0.68% [0.58, 0.78] | 6.58% [5.96, 7.26] | 1.07% [0.91, 1.23] |
-| bare | 8.01% [7.33, 8.75] | 4.09% [3.62, 4.59] | 7.97% [7.29, 8.71] | 4.12% [3.63, 4.62] |
-| complete | 16.61% [15.66, 17.60] | 3.22% [2.92, 3.53] | 3.34% [2.90, 3.84] | 1.38% [1.09, 1.70] |
-| fade_ordered | 15.91% [14.98, 16.89] | 2.72% [2.50, 2.95] | 4.66% [4.13, 5.24] | 2.07% [1.66, 2.52] |
-| fade_shuffled | 16.57% [15.62, 17.57] | 3.12% [2.83, 3.42] | 4.01% [3.53, 4.56] | 1.63% [1.31, 1.98] |
-| bare_pm | 16.68% [15.73, 17.68] | 2.91% [2.68, 3.14] | 17.96% [16.98, 18.99] | 3.20% [2.96, 3.44] |
-| complete_pm | 17.75% [16.77, 18.77] | 3.29% [3.02, 3.58] | 7.12% [6.47, 7.82] | 1.83% [1.51, 2.17] |
+| base | 4.69% [4.06, 5.34] | 0.68% [0.58, 0.78] | 6.58% [5.77, 7.42] | 1.07% [0.91, 1.23] |
+| bare | 8.01% [7.18, 8.80] | 4.09% [3.62, 4.59] | 7.97% [7.16, 8.78] | 4.12% [3.63, 4.62] |
+| complete | 16.61% [15.42, 17.80] | 3.22% [2.92, 3.53] | 3.34% [2.77, 3.94] | 1.38% [1.09, 1.70] |
+| fade_ordered | 15.91% [14.80, 17.08] | 2.72% [2.50, 2.95] | 4.66% [3.98, 5.37] | 2.07% [1.66, 2.52] |
+| fade_shuffled | 16.57% [15.41, 17.72] | 3.12% [2.83, 3.42] | 4.01% [3.41, 4.66] | 1.63% [1.31, 1.98] |
+| bare_pm | 16.68% [15.54, 17.82] | 2.91% [2.68, 3.14] | 17.96% [16.77, 19.14] | 3.20% [2.96, 3.44] |
+| complete_pm | 17.75% [16.53, 19.00] | 3.29% [3.02, 3.58] | 7.12% [6.19, 8.02] | 1.83% [1.51, 2.17] |
 
 | File | Contents |
 | --- | --- |
