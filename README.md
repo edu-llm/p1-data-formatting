@@ -31,5 +31,5 @@ the records of the original QA run from the first.
 | What | License |
 | --- | --- |
 | Code in this repository | Apache License 2.0 (`LICENSE`) |
-| QA-formatting data and checkpoints (OpenStax-derived) | CC BY 4.0, with six titles under CC BY-NC-SA 4.0 (`qa/LICENSE`) |
+| QA-formatting data and checkpoints (OpenStax-derived) | CC BY 4.0 (54 titles; six CC BY-NC-SA 4.0 titles removed) (`qa/LICENSE`) |
 | Third-party material in the worked-example experiment | see `worked-examples/NOTICE.md` |

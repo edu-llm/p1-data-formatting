@@ -3,7 +3,7 @@
 Code and records for the QA-formatting experiment: does a language model answer questions about trained facts more
 reliably when the facts are trained as question-answer pairs rather than as prose?
 
-The claims come from 1,962 OpenStax passages (5,886 claims, four renderings each). Each arm trains a 162,462,720-parameter
+The claims come from 1,759 passages of 54 OpenStax textbooks (5,277 claims, four renderings each). Each arm trains a 162,462,720-parameter
 GPT-2-style model from scratch on one rendering of every claim:
 
 | Arm | Condition id | Rendering |
@@ -12,27 +12,28 @@ GPT-2-style model from scratch on one rendering of every claim:
 | Diverse prose | `q1_diverse_prose` | LLM-written prose rewrites |
 | Diverse QA | `q3_diverse_qa` | LLM-written question-answer pairs |
 
-Each arm has a base run and a continuation from the base's final checkpoint. Models are scored on 11,774 held-out
-questions about the trained claims (new wording, same claims) and on the 23,544 training QA questions.
+Each arm has a base run and a continuation from the base's final checkpoint. Models are scored on 10,556 held-out
+questions about the trained claims (new wording, same claims) and on the 21,108 training QA questions.
 
 ## Data and checkpoints
 
 | What | Where |
 | --- | --- |
 | Passages, training documents, held-out and training-probe questions, rewrites, build reports | [nzhao721/qa-formatting-data](https://huggingface.co/datasets/nzhao721/qa-formatting-data) |
-| The six retrain checkpoints the paper reports (each arm's base and continuation) | [nzhao721/qa-formatting-models](https://huggingface.co/nzhao721/qa-formatting-models) |
+| Each arm's base and continuation checkpoints (currently the November retrain on all 60 titles, which the 54-title rerun's will replace) | [nzhao721/qa-formatting-models](https://huggingface.co/nzhao721/qa-formatting-models) |
 
-`original-run/README.md` maps the released files to the names used in the original run's records and gives their
-SHA-256.
+`original-run/README.md` maps the released files to the names used in the original run's records and gives the
+SHA-256 of the 60-title versions.
 
 ## Layout
 
 | Path | Contents |
 | --- | --- |
 | `retrain/train_qa.py` | Trains one phase of one arm from the released training documents |
-| `retrain/train_qa.sbatch` | The Slurm job that ran it (one GPU, 4 CPUs, 16 GB) |
+| `retrain/train_qa.sbatch` | The Slurm job that runs it (one GPU, 2 CPUs, 13 GB for a base run and 11 GB for a continuation) |
+| `retrain/tok_targets_54.py` | Replays the batch order to get each arm's token totals and writes the QA arm's token-matched save points |
 | `retrain/eval_qa.py` | Format evaluation (six prompt templates), containment split, log-probability readout |
-| `retrain/results/` | Retrain evaluation results: one `summary.json` per evaluated checkpoint (rates, item counts, prompt strings) and `summaries.csv`, which collects them |
+| `retrain/results/` | November retrain evaluation results (60 titles): one `summary.json` per evaluated checkpoint (rates, item counts, prompt strings) and `summaries.csv`, which collects them |
 | `original-run/` | Model card, dataset card, metrics summary and build reports of the original run |
 | `synthetic-preflight/` | Configurations, summaries and logged histories of the two synthetic-data preflight runs (corpus, code and checkpoints lost) |
 | `LICENSE` | License of the OpenStax-derived data and of the checkpoints trained on it |
@@ -44,8 +45,8 @@ SHA-256.
 `stage2-openstax-v4-final-q1q3-continue-200m-orcd-r1` for the continuations), and its results are in
 `original-run/metrics_summary.json`.
 
-**Retrain (November 2026).** All three arms, base and continuation, trained again from the released training documents
-with `retrain/train_qa.py`, which reimplements the original training loop from the logged settings (the script's
+**Retrain (November 2026).** All three arms, base and continuation, trained again on all 60 titles from the training documents released
+at the time with `retrain/train_qa.py`, which reimplements the original training loop from the logged settings (the script's
 docstring lists them). One seed per arm.
 
 | Arm | Base (103,978 steps) | Continuation (60,000 steps) |
@@ -54,7 +55,7 @@ docstring lists them). One seed per arm.
 | Diverse prose | trained, evaluated | trained, evaluated |
 | Diverse QA | trained, evaluated | trained, evaluated |
 
-Held-out first-answer accuracy (11,774 questions; the first `Answer:` field of one greedy continuation must match an
+November held-out first-answer accuracy (11,774 questions; the first `Answer:` field of one greedy continuation must match an
 accepted answer), from `retrain/results/`:
 
 | Arm | Checkpoint | Standard QA | Question only | Chat | Prose prefix | Short answer | "Answer is" |
@@ -65,6 +66,12 @@ accepted answer), from `retrain/results/`:
 | Diverse prose | continuation | 0.00% | 0.00% | 0.00% | 0.00% | 0.00% | 0.00% |
 | Diverse QA | base | 53.66% | 36.10% | 0.03% | 0.01% | 0.00% | 9.50% |
 | Diverse QA | continuation | 63.66% | 39.55% | 0.20% | 0.13% | 0.04% | 10.72% |
+
+**Rerun on 54 titles (December 2026).** The six titles that OpenStax had already licensed under CC BY-NC-SA 4.0
+(see `LICENSE`) were removed from the data, and all three arms are being trained again with the same code, seeds and
+learning rates. The step counts keep the November retrain's passes over the training documents: 93,220 base steps
+(565.3 passes) and 53,792 continuation steps (891.5 cumulative passes). Its checkpoints and results will replace the
+November retrain's in `nzhao721/qa-formatting-models` and `retrain/results/`.
 
 **Synthetic preflight (July 2026).** Diverse prose and diverse QA models trained from scratch on facts about
 fictional people, then instruction fine-tuned on QA pairs. Only the W&B records survive; `synthetic-preflight/` holds
@@ -83,18 +90,18 @@ Training (one GPU; `RUN` holds `scripts/train_qa.py`, `data/training_documents.j
 files from `q3_diverse_qa/base/`):
 
 ```
-sbatch --partition=gpu --gres=gpu:1 --time=08:00:00 --job-name=prosebase --export=ALL,COND=q1_diverse_prose,PHASE=base retrain/train_qa.sbatch
-sbatch --partition=gpu --gres=gpu:1 --time=05:00:00 --job-name=prosecont --dependency=afterok:<base job id> --export=ALL,COND=q1_diverse_prose,PHASE=continue retrain/train_qa.sbatch
+sbatch --partition=gpu --gres=gpu:1 --time=06:30:00 --job-name=prosebase --export=ALL,COND=q1_diverse_prose,PHASE=base retrain/train_qa.sbatch
+sbatch --partition=gpu --gres=gpu:1 --time=04:00:00 --mem=11G --job-name=prosecont --dependency=afterok:<base job id> --export=ALL,COND=q1_diverse_prose,PHASE=continue retrain/train_qa.sbatch
 ```
 
-A base run took 5 to 6 hours and a continuation about 3.5 hours on one GPU. `PREFLIGHT=1` runs a 12-step CPU check
+On all 60 titles, a base run took 5 to 6 hours and a continuation about 3 hours on one L40S. `PREFLIGHT=1` runs a 12-step CPU check
 of the same phase first. The QA arm also saves checkpoints at the prose arm's token totals (`--save-at-tokens`, see
 the script's docstring).
 
 Evaluation (CPU or GPU):
 
 ```
-py retrain/eval_qa.py --ckpt runs/q3_diverse_qa/continue/ckpt-step60000 --data qa-data/data --tokenizer-dir qa-models/q3_diverse_qa/base --out evals
+py retrain/eval_qa.py --ckpt runs/q3_diverse_qa/continue/ckpt-step53792 --data qa-data/data --tokenizer-dir qa-models/q3_diverse_qa/base --out evals
 py retrain/eval_qa.py --summarize evals
 ```
 
@@ -104,5 +111,5 @@ Python 3.14.0, torch 2.13.0 (CPU), transformers 4.57.6 and tokenizers 0.22.2.
 ## License
 
 The code is covered by the Apache License 2.0 in the repository's top-level `LICENSE`. The data and the checkpoints
-trained on it are covered by `LICENSE` in this directory: CC BY 4.0, except material from six titles under
-CC BY-NC-SA 4.0.
+trained on it are covered by `LICENSE` in this directory. The data covers only titles licensed under CC BY 4.0;
+six CC BY-NC-SA 4.0 titles were removed.
