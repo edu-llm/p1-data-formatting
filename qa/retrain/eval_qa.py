@@ -442,10 +442,10 @@ def main():
     tok = Tokenizer.from_file(str(a.tokenizer_dir / "tokenizer.json"))
     heldout = load_jsonl(a.data / "heldout_questions.jsonl")
     probe = load_jsonl(a.data / "training_probe_questions.jsonl")
-    assert len(heldout) == 11774 and len(probe) == 23544, (len(heldout), len(probe))
+    assert len(heldout) == 10556 and len(probe) == 21108, (len(heldout), len(probe))  # 54-title data
     cont = containment(heldout, probe)
     print(f"containment >= 0.5: {sum(v >= 0.5 for v in cont.values())}, >= 0.8: "
-          f"{sum(v >= 0.8 for v in cont.values())} of {len(cont)} (paper: 10,025 and 2,555)", flush=True)
+          f"{sum(v >= 0.8 for v in cont.values())} of {len(cont)} (54-title data: 8,962 and 2,233)", flush=True)
     data = dict(heldout=heldout[:a.limit] if a.limit else heldout, probe=probe[:a.limit] if a.limit else probe,
                 containment=cont)
     if a.logprob:
