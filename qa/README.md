@@ -91,7 +91,7 @@ files from `q3_diverse_qa/base/`):
 
 ```
 sbatch --partition=gpu --gres=gpu:1 --time=06:30:00 --job-name=prosebase --export=ALL,COND=q1_diverse_prose,PHASE=base retrain/train_qa.sbatch
-sbatch --partition=gpu --gres=gpu:1 --time=04:00:00 --mem=11G --job-name=prosecont --dependency=afterok:<base job id> --export=ALL,COND=q1_diverse_prose,PHASE=continue retrain/train_qa.sbatch
+sbatch --partition=gpu --gres=gpu:1 --time=04:00:00 --mem=24G --job-name=prosecont --dependency=afterok:<base job id> --export=ALL,COND=q1_diverse_prose,PHASE=continue retrain/train_qa.sbatch
 ```
 
 On all 60 titles, a base run took 5 to 6 hours and a continuation about 3 hours on one L40S. `PREFLIGHT=1` runs a 12-step CPU check

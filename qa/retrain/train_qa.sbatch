@@ -2,7 +2,7 @@
 #SBATCH --nodes=1
 #SBATCH --ntasks=1
 #SBATCH --cpus-per-task=2
-#SBATCH --mem=13G
+#SBATCH --mem=24G
 #SBATCH --output=logs/%x-%j.out
 # One phase of one QA arm. COND = q0_normal_fact | q1_diverse_prose | q3_diverse_qa; PHASE = base | continue.
 # PREFLIGHT=1 runs train_qa.py --preflight (12 steps at batch 4, CPU) into preflight/ instead of the real run.
