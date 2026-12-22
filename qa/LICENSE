@@ -8,6 +8,6 @@ This directory and the QA-formatting data and model repositories on the Hugging 
 
 Attribution: Content from OpenStax, Rice University, used under CC BY 4.0. Changes were made: passages were split into claims, and claims were rewritten by a language model.
 
-The model checkpoints trained on this material are released for non-commercial research use. The checkpoints in nzhao721/qa-formatting-models were trained on the 54 titles in item 1. Earlier checkpoints in that repository's history were trained on all 60 titles, including the six in item 2.
+The model checkpoints trained on this material are released for non-commercial research use. The checkpoints in nzhao721/qa-formatting-models were trained only on the 54 titles in item 1.
 
 The code in this directory is covered by the Apache License 2.0 in the repository's top-level LICENSE file.

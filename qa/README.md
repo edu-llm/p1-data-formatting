@@ -20,7 +20,7 @@ questions about the trained claims (new wording, same claims) and on the 21,108 
 | What | Where |
 | --- | --- |
 | Passages, training documents, held-out and training-probe questions, rewrites, build reports | [nzhao721/qa-formatting-data](https://huggingface.co/datasets/nzhao721/qa-formatting-data) |
-| Each arm's base and continuation checkpoints from the 54-title rerun (the November 60-title checkpoints are in the repository's history) | [nzhao721/qa-formatting-models](https://huggingface.co/nzhao721/qa-formatting-models) |
+| Each arm's base and continuation checkpoints from the 54-title rerun | [nzhao721/qa-formatting-models](https://huggingface.co/nzhao721/qa-formatting-models) |
 
 `original-run/README.md` maps the released files to the names used in the original run's records and gives the
 SHA-256 of the 60-title versions.
