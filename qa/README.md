@@ -20,7 +20,7 @@ questions about the trained claims (new wording, same claims) and on the 21,108 
 | What | Where |
 | --- | --- |
 | Passages, training documents, held-out and training-probe questions, rewrites, build reports | [nzhao721/qa-formatting-data](https://huggingface.co/datasets/nzhao721/qa-formatting-data) |
-| Each arm's base and continuation checkpoints (currently the November retrain on all 60 titles, which the 54-title rerun's will replace) | [nzhao721/qa-formatting-models](https://huggingface.co/nzhao721/qa-formatting-models) |
+| Each arm's base and continuation checkpoints from the 54-title rerun (the November 60-title checkpoints are in the repository's history) | [nzhao721/qa-formatting-models](https://huggingface.co/nzhao721/qa-formatting-models) |
 
 `original-run/README.md` maps the released files to the names used in the original run's records and gives the
 SHA-256 of the 60-title versions.
@@ -71,8 +71,7 @@ accepted answer). Its `summary.json` files are in this repository's history (com
 (see `LICENSE`) were removed from the data, and all three arms were trained again with the same code, seeds and
 learning rates. The step counts keep the November retrain's passes over the training documents: 93,220 base steps
 (565.3 passes) and 53,792 continuation steps (891.5 cumulative passes). These are the runs the paper reports. Their
-results are in `retrain/results/`, and their checkpoints will replace the November retrain's in
-`nzhao721/qa-formatting-models`.
+results are in `retrain/results/`, and their checkpoints are in `nzhao721/qa-formatting-models`.
 
 Held-out first-answer accuracy of the rerun (10,556 questions, same rule), from `retrain/results/`:
 
