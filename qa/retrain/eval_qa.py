@@ -32,7 +32,7 @@ On the released QA checkpoint (first 1,000 held-out questions), "{question}\n" g
 standard prompt, close to the paper's 53.63% / 65.24% ratio; "Question: {question}\n" gives 68.3%, the same as standard.
 
 Usage:
-  py eval_qa.py --ckpt runs/q3_diverse_qa/continue/ckpt-step60000 [--ckpt ...] --out evals
+  py eval_qa.py --ckpt runs/q3_diverse_qa/continue/ckpt-step53792 [--ckpt ...] --out evals
   py eval_qa.py --summarize evals          # collect every summary.json into evals/summaries.csv
 Add --limit N only for a quick smoke test (results with --limit are marked and are not the full sets).
 """

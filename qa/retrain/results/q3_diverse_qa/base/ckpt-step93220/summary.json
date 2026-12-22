@@ -1,0 +1,252 @@
+{
+ "checkpoint": "runs/q3_diverse_qa/base/ckpt-step93220",
+ "templates": {
+  "standard": "Question: {question}\nAnswer:",
+  "question_only": "{question}\n",
+  "chat": "User: {question}\nAssistant:",
+  "prose_prefix": "In the textbook passage that answers \"{question}\", the key phrase is",
+  "short_answer": "Give a short answer.\nQuestion: {question}\nShort answer:",
+  "answer_is": "Question: {question}\nThe answer is"
+ },
+ "max_new_tokens": 64,
+ "limit": null,
+ "seed": 20261125,
+ "generation": {
+  "heldout/standard": {
+   "n": 10556,
+   "acc_orig": 0.5773967411898446,
+   "unreadable_orig": 0.0,
+   "acc_native": 0.5773967411898446,
+   "contains": 0.5894278135657446,
+   "exact": 0.5772072754831375,
+   "eos": 1.0,
+   "containment_lt0.5": {
+    "n": 1594,
+    "acc_orig": 0.2810539523212045,
+    "acc_native": 0.2810539523212045
+   },
+   "containment_0.5to0.8": {
+    "n": 6729,
+    "acc_orig": 0.5827017387427552,
+    "acc_native": 0.5827017387427552
+   },
+   "containment_ge0.8": {
+    "n": 2233,
+    "acc_orig": 0.7729511867442902,
+    "acc_native": 0.7729511867442902
+   }
+  },
+  "heldout/question_only": {
+   "n": 10556,
+   "acc_orig": 0.45973853732474423,
+   "unreadable_orig": 0.007483895414929886,
+   "acc_native": 0.45954907161803715,
+   "contains": 0.47603258810155363,
+   "exact": 0.0,
+   "eos": 1.0,
+   "containment_lt0.5": {
+    "n": 1594,
+    "acc_orig": 0.22898368883312423,
+    "acc_native": 0.22898368883312423
+   },
+   "containment_0.5to0.8": {
+    "n": 6729,
+    "acc_orig": 0.4612869668598603,
+    "acc_native": 0.46098974587605884
+   },
+   "containment_ge0.8": {
+    "n": 2233,
+    "acc_orig": 0.619793999104344,
+    "acc_native": 0.619793999104344
+   }
+  },
+  "heldout/chat": {
+   "n": 10556,
+   "acc_orig": 0.000663129973474801,
+   "unreadable_orig": 0.7161803713527852,
+   "acc_native": 0.001610458507010231,
+   "contains": 0.0035051155740810913,
+   "exact": 0.001326259946949602,
+   "eos": 1.0,
+   "containment_lt0.5": {
+    "n": 1594,
+    "acc_orig": 0.0,
+    "acc_native": 0.0
+   },
+   "containment_0.5to0.8": {
+    "n": 6729,
+    "acc_orig": 0.0005944419676029127,
+    "acc_native": 0.0019319363947094665
+   },
+   "containment_ge0.8": {
+    "n": 2233,
+    "acc_orig": 0.0013434841021047917,
+    "acc_native": 0.0017913121361397223
+   }
+  },
+  "heldout/prose_prefix": {
+   "n": 10556,
+   "acc_orig": 0.00037893141341417203,
+   "unreadable_orig": 0.1429518757104964,
+   "acc_native": 0.0,
+   "contains": 0.00028419856006062905,
+   "exact": 0.0,
+   "eos": 1.0,
+   "containment_lt0.5": {
+    "n": 1594,
+    "acc_orig": 0.0,
+    "acc_native": 0.0
+   },
+   "containment_0.5to0.8": {
+    "n": 6729,
+    "acc_orig": 0.00044583147570218456,
+    "acc_native": 0.0
+   },
+   "containment_ge0.8": {
+    "n": 2233,
+    "acc_orig": 0.0004478280340349306,
+    "acc_native": 0.0
+   }
+  },
+  "heldout/short_answer": {
+   "n": 10556,
+   "acc_orig": 0.00018946570670708602,
+   "unreadable_orig": 0.7211064797271693,
+   "acc_native": 0.00018946570670708602,
+   "contains": 0.0015157256536566881,
+   "exact": 0.00018946570670708602,
+   "eos": 1.0,
+   "containment_lt0.5": {
+    "n": 1594,
+    "acc_orig": 0.0,
+    "acc_native": 0.0
+   },
+   "containment_0.5to0.8": {
+    "n": 6729,
+    "acc_orig": 0.0,
+    "acc_native": 0.0002972209838014564
+   },
+   "containment_ge0.8": {
+    "n": 2233,
+    "acc_orig": 0.0008956560680698612,
+    "acc_native": 0.0
+   }
+  },
+  "heldout/answer_is": {
+   "n": 10556,
+   "acc_orig": 0.14816218264494127,
+   "unreadable_orig": 0.4024251610458507,
+   "acc_native": 0.002084122773777946,
+   "contains": 0.01070481242895036,
+   "exact": 0.0015157256536566881,
+   "eos": 1.0,
+   "containment_lt0.5": {
+    "n": 1594,
+    "acc_orig": 0.062107904642409034,
+    "acc_native": 0.0006273525721455458
+   },
+   "containment_0.5to0.8": {
+    "n": 6729,
+    "acc_orig": 0.1429632932085005,
+    "acc_native": 0.0025263783623123794
+   },
+   "containment_ge0.8": {
+    "n": 2233,
+    "acc_orig": 0.22525750111957007,
+    "acc_native": 0.0017913121361397223
+   }
+  },
+  "probe/standard": {
+   "n": 21108,
+   "acc_orig": 0.9726643926473375,
+   "unreadable_orig": 0.0,
+   "acc_native": 0.9726643926473375,
+   "contains": 0.9765491756679932,
+   "exact": 0.9726643926473375,
+   "eos": 1.0
+  },
+  "probe/question_only": {
+   "n": 21108,
+   "acc_orig": 0.8369338639378435,
+   "unreadable_orig": 0.0,
+   "acc_native": 0.8369338639378435,
+   "contains": 0.8505306045101383,
+   "exact": 0.0,
+   "eos": 1.0
+  },
+  "probe/chat": {
+   "n": 21108,
+   "acc_orig": 0.0011370096645821489,
+   "unreadable_orig": 0.8042922114837976,
+   "acc_native": 0.002558271745309835,
+   "contains": 0.00445328785294675,
+   "exact": 0.002558271745309835,
+   "eos": 1.0
+  },
+  "probe/prose_prefix": {
+   "n": 21108,
+   "acc_orig": 0.0004737540269092287,
+   "unreadable_orig": 0.13767292021982191,
+   "acc_native": 0.0,
+   "contains": 0.0002842524161455372,
+   "exact": 0.0,
+   "eos": 1.0
+  },
+  "probe/short_answer": {
+   "n": 21108,
+   "acc_orig": 9.475080538184574e-05,
+   "unreadable_orig": 0.7903638430926663,
+   "acc_native": 0.0004737540269092287,
+   "contains": 0.0014212620807276862,
+   "exact": 0.00042637862421830583,
+   "eos": 1.0
+  },
+  "probe/answer_is": {
+   "n": 21108,
+   "acc_orig": 0.245072958120144,
+   "unreadable_orig": 0.4836081106689407,
+   "acc_native": 0.004737540269092288,
+   "contains": 0.019945044532878528,
+   "exact": 0.004169035436801213,
+   "eos": 1.0
+  }
+ },
+ "logprob": {
+  "standard": {
+   "n": 10556,
+   "acc_sum": 0.876657824933687,
+   "acc_pmi": 0.6870026525198939
+  },
+  "question_only": {
+   "n": 10556,
+   "acc_sum": 0.3595111784766957,
+   "acc_pmi": 0.4067828723001137
+  },
+  "chat": {
+   "n": 10556,
+   "acc_sum": 0.20860174308450172,
+   "acc_pmi": 0.2194012883668056
+  },
+  "prose_prefix": {
+   "n": 10556,
+   "acc_sum": 0.13821523304281924,
+   "acc_pmi": 0.1411519514967791
+  },
+  "short_answer": {
+   "n": 10556,
+   "acc_sum": 0.17582417582417584,
+   "acc_pmi": 0.17165593027661993
+  },
+  "answer_is": {
+   "n": 10556,
+   "acc_sum": 0.449412656309208,
+   "acc_pmi": 0.38537324744221296
+  },
+  "cloze": {
+   "n": 8014,
+   "acc_sum": 0.48003493885700027,
+   "acc_pmi": 0.520339406039431
+  }
+ },
+ "elapsed_s": 14954.822283744812
+}

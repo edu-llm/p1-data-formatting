@@ -33,7 +33,7 @@ SHA-256 of the 60-title versions.
 | `retrain/train_qa.sbatch` | The Slurm job that runs it (one GPU, 2 CPUs, 13 GB for a base run and 11 GB for a continuation) |
 | `retrain/tok_targets_54.py` | Replays the batch order to get each arm's token totals and writes the QA arm's token-matched save points |
 | `retrain/eval_qa.py` | Format evaluation (six prompt templates), containment split, log-probability readout |
-| `retrain/results/` | November retrain evaluation results (60 titles): one `summary.json` per evaluated checkpoint (rates, item counts, prompt strings) and `summaries.csv`, which collects them |
+| `retrain/results/` | Evaluation results of the 54-title rerun: one `summary.json` per checkpoint (rates, item counts, prompt strings) and `summaries.csv`, which collects them |
 | `original-run/` | Model card, dataset card, metrics summary and build reports of the original run |
 | `synthetic-preflight/` | Configurations, summaries and logged histories of the two synthetic-data preflight runs (corpus, code and checkpoints lost) |
 | `LICENSE` | License of the OpenStax-derived data and of the checkpoints trained on it |
@@ -56,7 +56,7 @@ docstring lists them). One seed per arm.
 | Diverse QA | trained, evaluated | trained, evaluated |
 
 November held-out first-answer accuracy (11,774 questions; the first `Answer:` field of one greedy continuation must match an
-accepted answer), from `retrain/results/`:
+accepted answer). Its `summary.json` files are in this repository's history (commit 85715ae):
 
 | Arm | Checkpoint | Standard QA | Question only | Chat | Prose prefix | Short answer | "Answer is" |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -68,10 +68,22 @@ accepted answer), from `retrain/results/`:
 | Diverse QA | continuation | 63.66% | 39.55% | 0.20% | 0.13% | 0.04% | 10.72% |
 
 **Rerun on 54 titles (December 2026).** The six titles that OpenStax had already licensed under CC BY-NC-SA 4.0
-(see `LICENSE`) were removed from the data, and all three arms are being trained again with the same code, seeds and
+(see `LICENSE`) were removed from the data, and all three arms were trained again with the same code, seeds and
 learning rates. The step counts keep the November retrain's passes over the training documents: 93,220 base steps
-(565.3 passes) and 53,792 continuation steps (891.5 cumulative passes). Its checkpoints and results will replace the
-November retrain's in `nzhao721/qa-formatting-models` and `retrain/results/`.
+(565.3 passes) and 53,792 continuation steps (891.5 cumulative passes). These are the runs the paper reports. Their
+results are in `retrain/results/`, and their checkpoints will replace the November retrain's in
+`nzhao721/qa-formatting-models`.
+
+Held-out first-answer accuracy of the rerun (10,556 questions, same rule), from `retrain/results/`:
+
+| Arm | Checkpoint | Standard QA | Question only | Chat | Prose prefix | Short answer | "Answer is" |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Normal fact | base | 0.00% | 0.00% | 0.00% | 0.00% | 0.00% | 0.00% |
+| Normal fact | continuation | 0.00% | 0.00% | 0.00% | 0.00% | 0.00% | 0.00% |
+| Diverse prose | base | 0.01% | 0.00% | 0.00% | 0.00% | 0.00% | 0.00% |
+| Diverse prose | continuation | 0.00% | 0.00% | 0.00% | 0.00% | 0.00% | 0.00% |
+| Diverse QA | base | 57.74% | 45.97% | 0.07% | 0.04% | 0.02% | 14.82% |
+| Diverse QA | continuation | 63.84% | 49.47% | 0.14% | 0.07% | 0.02% | 8.65% |
 
 **Synthetic preflight (July 2026).** Diverse prose and diverse QA models trained from scratch on facts about
 fictional people, then instruction fine-tuned on QA pairs. Only the W&B records survive; `synthetic-preflight/` holds
@@ -94,7 +106,7 @@ sbatch --partition=gpu --gres=gpu:1 --time=06:30:00 --job-name=prosebase --expor
 sbatch --partition=gpu --gres=gpu:1 --time=04:00:00 --mem=24G --job-name=prosecont --dependency=afterok:<base job id> --export=ALL,COND=q1_diverse_prose,PHASE=continue retrain/train_qa.sbatch
 ```
 
-On all 60 titles, a base run took 5 to 6 hours and a continuation about 3 hours on one L40S. `PREFLIGHT=1` runs a 12-step CPU check
+On 54 titles, the QA and prose base runs took about 4.5 hours each on one L40S. On all 60 titles, a continuation took about 3 hours. `PREFLIGHT=1` runs a 12-step CPU check
 of the same phase first. The QA arm also saves checkpoints at the prose arm's token totals (`--save-at-tokens`, see
 the script's docstring).
 
